@@ -1,151 +1,238 @@
-# JARVIS - Lightweight AI Assistant for Arch Linux
+<div align="center">
+  <img src="https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white" alt="Arch">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Groq-LLaMA_3.1-00A67E?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNOCAwQzMuNTggMCAwIDMuNTggMCA4czMuNTggOCA4IDggOC0zLjU4IDgtOC0zLjU4LTgtOC04eiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=" alt="Groq">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="License">
+</div>
 
-A production-ready, modular AI assistant that runs locally on Arch Linux while using Groq (LLaMA/Mixtral) for intelligence. Designed for low-spec hardware (Intel i3 2nd Gen, 4GB RAM).
+<h1 align="center">⚡ JARVIS</h1>
+<p align="center">
+  <strong>Lightweight AI Assistant for Arch Linux</strong><br>
+  Powered by Groq — runs on hardware as old as an Intel i3 2nd Gen with 4GB RAM.
+</p>
 
-## Quick Install
+<p align="center">
+  <a href="#-features">Features</a> •
+  <a href="#-quick-install">Install</a> •
+  <a href="#-usage">Usage</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-commands">Commands</a>
+</p>
+
+---
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="50%">
+
+**🖥️ System Monitoring**
+- CPU temp, load, cores
+- Memory & swap usage
+- Disk usage & GPU info
+- Process monitoring
+- Package update status
+
+</td>
+<td width="50%">
+
+**🌐 Web & Search**
+- Live search (DuckDuckGo)
+- Weather forecasts
+- News fetching
+- Cached results
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+**📧 Google Integration**
+- Gmail: read, send, draft, reply
+- Calendar: CRUD operations
+- Local OAuth storage
+
+</td>
+<td width="50%">
+
+**🧠 Memory System**
+- Short-term conversation context
+- Long-term facts & preferences
+- SQLite-backed history
+- Searchable memory
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+**🎤 Voice Modes**
+- Text mode (default, fastest)
+- Voice mode (always-listening)
+- Wake word mode ("Jarvis")
+
+</td>
+<td width="50%">
+
+**📁 File Management**
+- List & search files
+- Read file contents
+- File metadata
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🚀 Quick Install
 
 ```bash
-git clone https://github.com/yourusername/jarvis.git
-cd jarvis
+git clone https://github.com/sudorootvector/Athena.git
+cd Athena
 chmod +x install.sh
 ./install.sh
 ```
 
-## Quick Start
+## ⚙️ Setup
 
-1. Edit `.env` with your API keys:
-   - `GROQ_API_KEY` - Get from [Groq Console](https://console.groq.com/keys)
-   - `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` - For Gmail/Calendar ([Google Cloud Console](https://console.cloud.google.com/))
+Edit `.env` with your API keys:
 
-2. Run:
+| Key | Where to get it |
+|-----|----------------|
+| `GROQ_API_KEY` | [Groq Console](https://console.groq.com/keys) |
+| `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` | [Google Cloud Console](https://console.cloud.google.com/) |
+
+Then run:
+
 ```bash
-source ~/.bashrc
 jarvis
+# or
+python main.py
 ```
 
-3. Authenticate Google (for email/calendar):
+Authenticate Google for email/calendar:
+
 ```
 /auth google
 ```
 
-## Requirements
+---
 
-- Python 3.10+
-- Arch Linux (optimized for GNOME/Wayland)
-- PortAudio (for voice input)
-- PulseAudio or PipeWire (for audio)
-
-## Features
-
-### System Monitoring
-- CPU temperature, load, cores
-- Memory and swap usage
-- Disk usage
-- GPU information
-- Process monitoring
-- Package update status
-- Network information
-
-### Google Integration
-- Gmail: Read, send, draft, reply
-- Calendar: View, create, update, delete events
-- OAuth authentication stored locally
-
-### Web & Search
-- Live web search via DuckDuckGo
-- Weather information
-- News fetching
-- Cached results
+## 🎮 Usage
 
 ### Voice Modes
-- **Text mode** - Type commands (default, fastest)
-- **Voice mode** - Always-listening microphone
-- **Wake word mode** - Say "Jarvis" to activate
 
-### Memory System
-- Short-term memory (conversation context)
-- Long-term memory (facts, preferences)
-- Conversation history in SQLite
-- Searchable memory
+```
+jarvis           →  Text mode (default)
+jarvis --voice   →  Voice mode (always listening)
+jarvis --wake    →  Wake word mode ("Hey Jarvis")
+```
 
-### File Management
-- List, search, read files
-- File info and metadata
+### Example Queries
 
-## Commands
+```
+"What's my CPU temperature?"
+"Send an email to mom"
+"Check my calendar for tomorrow"
+"How much RAM am I using?"
+"Search for latest AI news"
+```
 
-| Command | Description |
-|---------|-------------|
+---
+
+## 🧠 Architecture
+
+```
+  ┌──────────┐
+  │  User     │  Input (text / voice)
+  └────┬─────┘
+       ↓
+  ┌──────────┐
+  │  Master   │  Groq LLaMA 3.1-8B
+  │  Agent    │  Tool orchestration
+  └────┬─────┘
+       ↓
+  ┌──────────┐
+  │  Planner  │  Route → execute → respond
+  └────┬─────┘
+       ↓
+  ┌──────┼──────────────────────────────────┐
+  │      │            │            │         │
+  ▼      ▼            ▼            ▼         ▼
+┌────┐ ┌────┐ ┌────────┐ ┌────────┐ ┌──────────┐
+│Sys │ │Web │ │Google  │ │Shell   │ │File/Calc │
+│Mon │ │    │ │Calendar│ │        │ │... (14)  │
+└────┘ └────┘ └────────┘ └────────┘ └──────────┘
+  │      │            │            │         │
+  └──────┴────────────┴────────────┴─────────┘
+                      ↓
+              ┌──────────────┐
+              │  SQLite      │  Memory (short/long-term)
+              │  Conversation│  History & cache
+              └──────┬───────┘
+                     ↓
+              ┌──────────────┐
+              │  Terminal UI  │  Rich output
+              └──────────────┘
+```
+
+---
+
+## ⌨️ Commands
+
+| Command | Action |
+|---------|--------|
 | `/voice` | Toggle voice mode |
 | `/text` | Switch to text mode |
-| `/mode wake` | Wake word mode |
+| `/mode wake` | Enable wake word |
 | `/session new` | New conversation |
 | `/session list` | List sessions |
-| `/auth google` | Google OAuth |
+| `/auth google` | Google OAuth login |
 | `/model <name>` | Change AI model |
 | `/help` | Show help |
 | `/clear` | Clear screen |
 | `/exit` | Quit |
 
-## Project Structure
+---
+
+## 📁 Project Structure
 
 ```
-jarvis/
-├── main.py                 # Entry point
-├── config/                 # Settings & constants
-├── core/                   # Master agent, planner, router
-├── agents/                 # 14 specialized agents
-├── voice/                  # STT, TTS, VAD, wake word
-├── google/                 # OAuth, Gmail, Calendar
-├── tools/                  # Tool registry & definitions
-├── database/               # SQLite connection & models
-├── memory/                 # Short-term, long-term, conversation
-├── ui/                     # Rich terminal interface
-├── utils/                  # Logging, validation, helpers
-├── tests/                  # Unit & integration tests
-├── logs/                   # Rotating log files
-├── docs/                   # Documentation
-└── assets/                 # Icons and resources
+athena/
+├── main.py                 Entry point
+├── config/                 Settings & constants
+├── core/                   Master agent, planner, router
+├── agents/                 14 specialized agents
+├── voice/                  STT, TTS, VAD, wake word
+├── google/                 OAuth, Gmail, Calendar
+├── tools/                  Tool registry & definitions
+├── database/               SQLite connection & models
+├── memory/                 Short-term, long-term, conversation
+├── ui/                     Rich terminal interface
+├── utils/                  Logging, validation, helpers
+├── tests/                  Unit & integration tests (48 ✅)
+├── docs/                   Documentation
+└── assets/                 Icons and resources
 ```
 
-## Architecture
+## 💻 Requirements
 
-```
-User Input → Master Agent
-                ↓
-           Planner Agent
-                ↓
-          Task Router
-                ↓
-    ┌───────┬──┼──┬───────┐
-    │       │  │  │       │
-  Calendar Gmail Web  Shell ...
-    │       │  │  │       │
-    └───────┴──┼──┴───────┘
-                ↓
-         Memory (SQLite)
-                ↓
-     Response Generator
-                ↓
-         Terminal Output
-```
+- **Python** 3.10+
+- **Arch Linux** (optimized for GNOME / Wayland)
+- **PortAudio** — for voice input
+- **PulseAudio** or **PipeWire** — for audio
 
-## Performance
+## ⚡ Performance
 
-- Idle RAM: < 250 MB
-- Startup time: < 2 seconds
+- Idle RAM: **< 250 MB**
+- Startup: **< 2 seconds**
 - Async Python with lazy loading
-- Lightweight SQLite database
-- No Docker, No Kubernetes, No Electron
+- Lightweight SQLite (no Docker, no Kubernetes, no Electron)
 
-## Configuration
+---
 
-See `.env.example` for all configuration options.
+## 📄 License
 
-## Troubleshooting
-
-See [docs/troubleshooting.md](docs/troubleshooting.md) for common issues.
-
-## License
-
-MIT
+MIT — see [LICENSE](LICENSE).
