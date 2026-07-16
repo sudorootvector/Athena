@@ -6,6 +6,8 @@ python-dotenv>=1.0.0
 httpx>=0.27.0
 fastapi>=0.100.0
 uvicorn>=0.20.0
+psutil>=5.9.0
+websockets>=10.0
 
 # Terminal UI
 rich>=13.0.0

@@ -2,9 +2,18 @@
   const chat = new ChatEngine();
   chat.init();
 
+  const dashboard = new Dashboard();
+  const terminal = new WebTerminal();
+
   const sidebar = document.getElementById('sidebar');
   const menuBtn = document.getElementById('menuBtn');
   const sidebarToggle = document.getElementById('sidebarToggle');
+  const tabs = document.querySelectorAll('.tab');
+  const views = {
+    chat: document.getElementById('viewChat'),
+    dashboard: document.getElementById('viewDashboard'),
+    terminal: document.getElementById('viewTerminal'),
+  };
 
   function toggleSidebar() {
     sidebar.classList.toggle('open');
@@ -22,6 +31,38 @@
     }
   });
 
+  let currentTab = 'chat';
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const name = tab.dataset.tab;
+      switchTab(name);
+    });
+  });
+
+  function switchTab(name) {
+    if (name === currentTab) return;
+    currentTab = name;
+
+    tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
+    Object.entries(views).forEach(([key, el]) => {
+      el.classList.toggle('active', key === name);
+    });
+
+    if (name === 'dashboard') {
+      dashboard.refresh();
+    }
+
+    if (name === 'terminal') {
+      setTimeout(() => terminal.sendResize(), 100);
+      setTimeout(() => terminal.focus(), 200);
+    }
+
+    if (name === 'chat') {
+      setTimeout(() => document.getElementById('inputField').focus(), 100);
+    }
+  }
+
   document.getElementById('btnNewChat').addEventListener('click', async () => {
     const sid = crypto.randomUUID();
     try {
@@ -35,14 +76,11 @@
         chat.sessionId = data.session_id;
         chat.clearMessages();
         loadSessions();
+        switchTab('chat');
       }
     } catch (e) {
       chat.showToast('Failed to create new session');
     }
-  });
-
-  document.getElementById('btnClear').addEventListener('click', () => {
-    chat.clearMessages();
   });
 
   async function checkHealth() {
@@ -51,22 +89,20 @@
     try {
       const res = await fetch('/api/health');
       const data = await res.json();
-      const status = data.status;
-      const isOk = status === 'ok';
-      const statusText = isOk ? 'Connected' : 'Degraded';
+      const isOk = data.status === 'ok';
       const dotClass = isOk ? '' : 'degraded';
+      const statusText = isOk ? 'Connected' : 'Degraded';
 
       dot.forEach((d) => {
         d.className = 'status-dot' + (dotClass ? ' ' + dotClass : '');
       });
       label.forEach((l) => (l.textContent = statusText));
 
+      const badge = document.getElementById('sidebarModel');
       if (data.active_model) {
-        const badge = document.getElementById('sidebarModel');
         badge.textContent = data.active_model;
-
         if (data.models && data.models.length > 0 && !data.model_ready) {
-          badge.style.borderColor = 'rgba(234, 179, 8, 0.4)';
+          badge.style.borderColor = 'rgba(234,179,8,0.4)';
           badge.title = `Model '${data.active_model}' not pulled. Available: ${data.models.join(', ')}`;
         } else {
           badge.style.borderColor = '';
@@ -74,9 +110,7 @@
         }
       }
     } catch {
-      dot.forEach((d) => {
-        d.className = 'status-dot offline';
-      });
+      dot.forEach((d) => { d.className = 'status-dot offline'; });
       label.forEach((l) => (l.textContent = 'Offline'));
     }
   }
@@ -98,6 +132,7 @@
           chat.clearMessages();
           container.querySelectorAll('.session-item').forEach((el) => el.classList.remove('active'));
           item.classList.add('active');
+          switchTab('chat');
         });
         container.appendChild(item);
       }
@@ -110,46 +145,21 @@
     return d.innerHTML;
   }
 
-  const style = document.createElement('style');
-  style.textContent = `
-    .message-bubble a {
-      color: var(--accent-cyan);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(0, 229, 255, 0.3);
-      transition: border-color 0.2s;
+  window.addEventListener('resize', () => {
+    if (currentTab === 'terminal') {
+      terminal.sendResize();
     }
-    .message-bubble a:hover {
-      border-color: var(--accent-cyan);
-    }
-    .message-bubble ol, .message-bubble ul {
-      padding-left: 20px;
-      margin: 6px 0;
-    }
-    .message-bubble li {
-      margin-bottom: 3px;
-      color: var(--text-secondary);
-    }
-    .message-bubble h1, .message-bubble h2, .message-bubble h3 {
-      color: var(--accent-cyan);
-      margin: 12px 0 6px;
-      font-weight: 600;
-    }
-    .message-bubble hr {
-      border: none;
-      border-top: 1px solid var(--border-subtle);
-      margin: 12px 0;
-    }
-    .message-bubble blockquote {
-      border-left: 2px solid var(--accent-cyan);
-      padding-left: 12px;
-      margin: 8px 0;
-      color: var(--text-secondary);
-      font-style: italic;
-    }
-  `;
-  document.head.appendChild(style);
+  });
 
   checkHealth();
   setInterval(checkHealth, 30000);
   loadSessions();
+
+  setTimeout(() => {
+    dashboard.init();
+  }, 100);
+
+  setTimeout(() => {
+    terminal.init();
+  }, 200);
 })();

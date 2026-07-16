@@ -47,7 +47,7 @@
       </div>
 
       <div class="sidebar-footer">
-        <div class="model-badge" id="sidebarModel">qwen2.5-coder:7b</div>
+        <div class="model-badge" id="sidebarModel">llama3.2:1b</div>
         <div class="status-indicator" id="sidebarStatus">
           <span class="status-dot"></span>
           <span class="status-label">Initializing...</span>
@@ -63,10 +63,20 @@
               <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </button>
-          <div class="status-indicator" id="headerStatus">
-            <span class="status-dot"></span>
-            <span class="status-label">Connected</span>
-          </div>
+          <nav class="tabs" id="mainTabs">
+            <button class="tab active" data-tab="chat">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v8a1 1 0 01-1 1H7l-3 2v-2H3a1 1 0 01-1-1V3z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+              Chat
+            </button>
+            <button class="tab" data-tab="dashboard">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2h5v5H2V2zM9 2h5v5H9V2zM2 9h5v5H2V9zM9 9h5v5H9V9z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+              Dashboard
+            </button>
+            <button class="tab" data-tab="terminal">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3zm3 3l2 2-2 2m3 1h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              Terminal
+            </button>
+          </nav>
         </div>
         <div class="header-right">
           <div class="typing-indicator" id="typingIndicator">
@@ -74,54 +84,102 @@
             <span class="typing-dot"></span>
             <span class="typing-dot"></span>
           </div>
-          <button class="btn-icon" id="btnClear" aria-label="Clear chat" title="Clear chat">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-              <path d="M2 4h14M5 4V3a1 1 0 011-1h6a1 1 0 011 1v1M6 7v7M9 7v7M12 7v7M3 4l1 11a1 1 0 001 1h8a1 1 0 001-1l1-11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
         </div>
       </header>
 
-      <div class="chat-area" id="chatArea">
-        <div class="welcome" id="welcomeScreen">
-          <div class="welcome-icon">
-            <svg viewBox="0 0 80 80" fill="none">
-              <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="1.5" opacity="0.2"/>
-              <circle cx="40" cy="40" r="24" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
-              <circle cx="40" cy="40" r="12" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="40" cy="40" r="5" fill="currentColor" opacity="0.8"/>
-              <path d="M40 4v12M40 64v12M4 40h12M64 40h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
-            </svg>
+      <div class="view-container">
+        <div class="tab-view active" id="viewChat">
+          <div class="chat-area" id="chatArea">
+            <div class="welcome" id="welcomeScreen">
+              <div class="welcome-icon">
+                <svg viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="40" r="36" stroke="currentColor" stroke-width="1.5" opacity="0.2"/>
+                  <circle cx="40" cy="40" r="24" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+                  <circle cx="40" cy="40" r="12" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="40" cy="40" r="5" fill="currentColor" opacity="0.8"/>
+                  <path d="M40 4v12M40 64v12M4 40h12M64 40h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+                </svg>
+              </div>
+              <h1 class="welcome-title">Athena</h1>
+              <p class="welcome-subtitle">AI Control System · Arch Linux</p>
+              <div class="welcome-hints">
+                <div class="hint-chip" data-prompt="What's my CPU temperature?">What's my CPU temperature?</div>
+                <div class="hint-chip" data-prompt="How much RAM am I using?">How much RAM am I using?</div>
+                <div class="hint-chip" data-prompt="Check disk usage">Check disk usage</div>
+                <div class="hint-chip" data-prompt="List running processes">List running processes</div>
+              </div>
+            </div>
+            <div class="messages" id="messages"></div>
           </div>
-          <h1 class="welcome-title">Athena</h1>
-          <p class="welcome-subtitle">AI Control System · Arch Linux</p>
-          <div class="welcome-hints">
-            <div class="hint-chip" data-prompt="What's my CPU temperature?">What's my CPU temperature?</div>
-            <div class="hint-chip" data-prompt="How much RAM am I using?">How much RAM am I using?</div>
-            <div class="hint-chip" data-prompt="Check disk usage">Check disk usage</div>
-            <div class="hint-chip" data-prompt="List running processes">List running processes</div>
-          </div>
-        </div>
-        <div class="messages" id="messages"></div>
-      </div>
 
-      <div class="input-area">
-        <div class="input-container">
-          <textarea
-            class="input-field"
-            id="inputField"
-            placeholder="Type a command or question..."
-            rows="1"
-            autofocus
-          ></textarea>
-          <button class="btn-send" id="btnSend" aria-label="Send">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M18 2L9 11M18 2l-6 16-3-7-7-3 16-6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
+          <div class="input-area">
+            <div class="input-container">
+              <textarea class="input-field" id="inputField" placeholder="Type a command or question..." rows="1" autofocus></textarea>
+              <button class="btn-send" id="btnSend" aria-label="Send">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M18 2L9 11M18 2l-6 16-3-7-7-3 16-6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="input-footer">
+              <span class="input-hint">Athena uses Ollama · All processing is local</span>
+            </div>
+          </div>
         </div>
-        <div class="input-footer">
-          <span class="input-hint">Athena uses Ollama · All processing is local</span>
+
+        <div class="tab-view" id="viewDashboard">
+          <div class="dashboard" id="dashboard">
+            <div class="dash-header">
+              <h2 class="dash-title">System Dashboard</h2>
+              <span class="dash-updated" id="dashUpdated">Updating...</span>
+            </div>
+            <div class="dash-grid" id="dashGrid">
+              <div class="dash-card" id="dashOS">
+                <div class="dash-card-header">Operating System</div>
+                <div class="dash-card-body"><div class="dash-loading"></div></div>
+              </div>
+              <div class="dash-card" id="dashCPU">
+                <div class="dash-card-header">CPU</div>
+                <div class="dash-card-body"><div class="dash-loading"></div></div>
+              </div>
+              <div class="dash-card" id="dashRAM">
+                <div class="dash-card-header">Memory</div>
+                <div class="dash-card-body"><div class="dash-loading"></div></div>
+              </div>
+              <div class="dash-card" id="dashGPU">
+                <div class="dash-card-header">Graphics</div>
+                <div class="dash-card-body"><div class="dash-loading"></div></div>
+              </div>
+              <div class="dash-card" id="dashDisk">
+                <div class="dash-card-header">Storage</div>
+                <div class="dash-card-body"><div class="dash-loading"></div></div>
+              </div>
+              <div class="dash-card" id="dashSensors">
+                <div class="dash-card-header">Sensors</div>
+                <div class="dash-card-body"><div class="dash-loading"></div></div>
+              </div>
+              <div class="dash-card" id="dashSoftware">
+                <div class="dash-card-header">Software</div>
+                <div class="dash-card-body"><div class="dash-loading"></div></div>
+              </div>
+              <div class="dash-card" id="dashNetwork">
+                <div class="dash-card-header">Network</div>
+                <div class="dash-card-body"><div class="dash-loading"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-view" id="viewTerminal">
+          <div class="term-container">
+            <div class="term-bar">
+              <span class="term-title">bash — localhost</span>
+              <button class="btn-icon" id="btnTermReset" title="Reset terminal">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 0111.3-3M14 2v4h-4M14 8a6 6 0 01-11.3 3M2 14v-4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="term" id="terminal"></div>
+          </div>
         </div>
       </div>
     </main>
@@ -131,6 +189,8 @@
 
   <script src="/js/particles.js"></script>
   <script src="/js/chat.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/terminal.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>
