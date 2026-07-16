@@ -18,7 +18,7 @@ DEFAULT_DATABASE_PATH = PROJECT_ROOT / "data" / "jarvis.db"
 DEFAULT_LOG_PATH = LOGS_DIR / "jarvis.log"
 
 DEFAULT_OLLAMA_HOST = "http://localhost:11434"
-DEFAULT_OLLAMA_MODEL = "llama3.1"
+DEFAULT_OLLAMA_MODEL = "qwen2.5-coder:7b"
 
 APP_NAME = "JARVIS"
 APP_VERSION = "1.0.0"

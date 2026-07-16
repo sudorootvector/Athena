@@ -62,7 +62,16 @@
       label.forEach((l) => (l.textContent = statusText));
 
       if (data.active_model) {
-        document.getElementById('sidebarModel').textContent = data.active_model;
+        const badge = document.getElementById('sidebarModel');
+        badge.textContent = data.active_model;
+
+        if (data.models && data.models.length > 0 && !data.model_ready) {
+          badge.style.borderColor = 'rgba(234, 179, 8, 0.4)';
+          badge.title = `Model '${data.active_model}' not pulled. Available: ${data.models.join(', ')}`;
+        } else {
+          badge.style.borderColor = '';
+          badge.title = '';
+        }
       }
     } catch {
       dot.forEach((d) => {

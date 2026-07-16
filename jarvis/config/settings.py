@@ -10,7 +10,7 @@ from jarvis.config.constants import DEFAULT_DATABASE_PATH, DEFAULT_LOG_PATH
 
 class Settings(BaseSettings):
     ollama_host: str = Field("http://localhost:11434", validation_alias="OLLAMA_HOST")
-    ollama_model: str = Field("llama3.1", validation_alias="OLLAMA_MODEL")
+    ollama_model: str = Field("qwen2.5-coder:7b", validation_alias="OLLAMA_MODEL")
 
     google_client_id: str = Field("", validation_alias="GOOGLE_CLIENT_ID")
     google_client_secret: str = Field("", validation_alias="GOOGLE_CLIENT_SECRET")

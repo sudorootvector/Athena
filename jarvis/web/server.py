@@ -129,6 +129,11 @@ class WebAgent:
                         "content": f"Result of {func_name}: {result_str}\n\nRespond naturally.",
                     })
             except Exception as e:
+                err_str = str(e).lower()
+                if "connect" in err_str or "refused" in err_str:
+                    return "Cannot reach Ollama. Make sure `ollama serve` is running."
+                if "not found" in err_str or "model" in err_str:
+                    return f"Model '{settings.ollama_model}' not found. Pull it with: ollama pull {settings.ollama_model}"
                 logger.exception("LLM call failed")
                 return f"Error: {e}"
         return "That required too many steps. Try a simpler request."
