@@ -21,17 +21,12 @@ class SpeechToText:
         return await self._transcribe_whisper(audio_data)
 
     async def _transcribe_whisper(self, audio_data: bytes) -> str:
-        api_key = settings.openai_api_key or settings.groq_api_key
+        api_key = settings.openai_api_key
         base_url = "https://api.openai.com/v1"
 
         if not api_key:
-            logger.error("No API key configured for Whisper STT")
+            logger.error("No OPENAI_API_KEY configured for Whisper STT")
             return ""
-
-        if settings.stt_provider == "whisper" and not settings.openai_api_key:
-            if settings.groq_api_key:
-                api_key = settings.groq_api_key
-                base_url = "https://api.groq.com/openai/v1"
 
         try:
             from openai import OpenAI

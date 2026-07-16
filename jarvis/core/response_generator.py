@@ -18,8 +18,8 @@ class ResponseGenerator:
     def initialize(self) -> None:
         if self.client is None:
             self.client = OpenAI(
-                api_key=settings.groq_api_key,
-                base_url="https://api.groq.com/openai/v1",
+                api_key="ollama",
+                base_url=f"{settings.ollama_host}/v1",
             )
 
     async def generate(
@@ -75,7 +75,7 @@ Generate a natural response based on the above information.
     def _sync_generate(self, prompt: str, system: str) -> Any:
         assert self.client is not None
         return self.client.chat.completions.create(
-            model=settings.groq_model,
+            model=settings.ollama_model,
             messages=[
                 {"role": "system", "content": system},
                 {"role": "user", "content": prompt},

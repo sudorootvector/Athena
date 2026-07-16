@@ -9,8 +9,8 @@ from jarvis.config.constants import DEFAULT_DATABASE_PATH, DEFAULT_LOG_PATH
 
 
 class Settings(BaseSettings):
-    groq_api_key: str = Field("", validation_alias="GROQ_API_KEY")
-    groq_model: str = Field("llama-3.1-8b-instant", validation_alias="GROQ_MODEL")
+    ollama_host: str = Field("http://localhost:11434", validation_alias="OLLAMA_HOST")
+    ollama_model: str = Field("llama3.1", validation_alias="OLLAMA_MODEL")
 
     google_client_id: str = Field("", validation_alias="GOOGLE_CLIENT_ID")
     google_client_secret: str = Field("", validation_alias="GOOGLE_CLIENT_SECRET")

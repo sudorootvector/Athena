@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 @pytest.fixture(autouse=True)
 def mock_settings() -> None:
     with patch("jarvis.config.settings") as mock:
-        mock.groq_api_key = "gsk_test-key"
-        mock.groq_model = "llama-3.1-8b-instant"
+        mock.ollama_host = "http://localhost:11434"
+        mock.ollama_model = "llama3.1"
         mock.google_client_id = "test-client-id"
         mock.google_client_secret = "test-client-secret"
         mock.google_redirect_uri = "http://localhost:8080"

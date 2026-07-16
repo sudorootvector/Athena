@@ -50,8 +50,8 @@ class ResearchAgent(BaseAgent):
     ) -> str:
         if self.client is None:
             self.client = OpenAI(
-                api_key=settings.groq_api_key,
-                base_url="https://api.groq.com/openai/v1",
+                api_key="ollama",
+                base_url=f"{settings.ollama_host}/v1",
             )
 
         results_text = str(search_results.get("results", []))
@@ -82,7 +82,7 @@ Format using Markdown with sections."""
     def _sync_analyze(self, prompt: str) -> Any:
         assert self.client is not None
         return self.client.chat.completions.create(
-            model=settings.groq_model,
+            model=settings.ollama_model,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=4096,
             temperature=0.3,

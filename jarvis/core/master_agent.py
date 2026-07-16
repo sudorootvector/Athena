@@ -19,7 +19,7 @@ from jarvis.utils.helpers import sanitize_input
 
 logger = logging.getLogger("jarvis.core")
 
-TOOL_PROMPT_TEMPLATE = """You are JARVIS, an AI assistant for Arch Linux. You have access to tools.
+OLLAMA_TOOL_PROMPT = """You are JARVIS, an AI assistant for Arch Linux. You have access to tools.
 
 When you need to use a tool, output a JSON block with exactly this format:
 ```tool
@@ -53,13 +53,13 @@ class MasterAgent:
             return
         try:
             self.client = OpenAI(
-                api_key=settings.groq_api_key,
-                base_url="https://api.groq.com/openai/v1",
+                api_key="ollama",
+                base_url=f"{settings.ollama_host}/v1",
             )
             self.tool_registry = ToolRegistry()
             register_all_tools(self.tool_registry)
             self._initialized = True
-            logger.info("MasterAgent initialized with Groq")
+            logger.info("MasterAgent initialized with Ollama (%s)", settings.ollama_model)
         except Exception as e:
             logger.error("Failed to initialize MasterAgent: %s", e)
             raise
@@ -76,18 +76,18 @@ class MasterAgent:
         self.short_term_memory.add({"role": "user", "content": user_input})
 
         history = self.conversation_memory.get_formatted_history(limit=20)
-        response_text = await self._process_with_groq(user_input, history)
+        response_text = await self._process_with_ollama(user_input, history)
 
         self.conversation_memory.add_message("assistant", response_text)
         self.short_term_memory.add({"role": "assistant", "content": response_text})
 
         return response_text
 
-    async def _process_with_groq(
+    async def _process_with_ollama(
         self, user_input: str, history: list[dict[str, Any]]
     ) -> str:
         if not self.client:
-            return "Assistant not initialized. Check your GROQ_API_KEY."
+            return "Assistant not initialized. Check your Ollama connection."
 
         tools = get_all_tool_definitions()
         tool_descriptions = "\n".join(
@@ -95,7 +95,7 @@ class MasterAgent:
             for t in tools
         )
 
-        system_content = TOOL_PROMPT_TEMPLATE.format(tool_descriptions=tool_descriptions)
+        system_content = OLLAMA_TOOL_PROMPT.format(tool_descriptions=tool_descriptions)
 
         messages = [{"role": "system", "content": system_content}]
 
@@ -150,7 +150,7 @@ class MasterAgent:
                     })
 
             except Exception as e:
-                logger.exception("Groq API call failed")
+                logger.exception("Ollama API call failed")
                 return f"I encountered an error: {str(e)}"
 
         return "The conversation required too many steps. Please try a simpler request."
@@ -192,7 +192,7 @@ class MasterAgent:
     ) -> Any:
         assert self.client is not None
         return self.client.chat.completions.create(
-            model=settings.groq_model,
+            model=settings.ollama_model,
             messages=messages,
             max_tokens=settings.max_tokens,
             temperature=settings.temperature,

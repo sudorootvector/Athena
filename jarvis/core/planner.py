@@ -28,8 +28,8 @@ class Planner:
     def initialize(self) -> None:
         if self.client is None:
             self.client = OpenAI(
-                api_key=settings.groq_api_key,
-                base_url="https://api.groq.com/openai/v1",
+                api_key="ollama",
+                base_url=f"{settings.ollama_host}/v1",
             )
 
     async def plan(self, user_input: str, context: str = "") -> list[dict[str, Any]]:
@@ -62,7 +62,7 @@ class Planner:
     def _sync_plan(self, prompt: str) -> Any:
         assert self.client is not None
         return self.client.chat.completions.create(
-            model=settings.groq_model,
+            model=settings.ollama_model,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.2,
             max_tokens=1024,

@@ -1,14 +1,14 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white" alt="Arch">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Groq-LLaMA_3.1-00A67E?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDE2IDE2Ij48cGF0aCBkPSJNOCAwQzMuNTggMCAwIDMuNTggMCA4czMuNTggOCA4IDggOC0zLjU4IDgtOC0zLjU4LTgtOC04eiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=" alt="Groq">
+  <img src="https://img.shields.io/badge/Ollama-Local-000000?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama">
   <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="License">
 </div>
 
 <h1 align="center">⚡ JARVIS</h1>
 <p align="center">
   <strong>Lightweight AI Assistant for Arch Linux</strong><br>
-  Powered by Groq — runs on hardware as old as an Intel i3 2nd Gen with 4GB RAM.
+  Powered by Ollama — fully local, runs on hardware as old as an Intel i3 2nd Gen with 4GB RAM.
 </p>
 
 <p align="center">
@@ -101,7 +101,8 @@ Edit `.env` with your API keys:
 
 | Key | Where to get it |
 |-----|----------------|
-| `GROQ_API_KEY` | [Groq Console](https://console.groq.com/keys) |
+| `OLLAMA_HOST` | Default: `http://localhost:11434` |
+| `OLLAMA_MODEL` | Choose from: `ollama list` (default: `llama3.1`) |
 | `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` | [Google Cloud Console](https://console.cloud.google.com/) |
 
 Then run:
@@ -150,7 +151,7 @@ jarvis --wake    →  Wake word mode ("Hey Jarvis")
   └────┬─────┘
        ↓
   ┌──────────┐
-  │  Master   │  Groq LLaMA 3.1-8B
+  │  Master   │  Ollama (llama3.1, etc.)
   │  Agent    │  Tool orchestration
   └────┬─────┘
        ↓

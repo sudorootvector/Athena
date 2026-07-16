@@ -28,8 +28,8 @@ class ConversationAgent(BaseAgent):
 
         if self.client is None:
             self.client = OpenAI(
-                api_key=settings.groq_api_key,
-                base_url="https://api.groq.com/openai/v1",
+                api_key="ollama",
+                base_url=f"{settings.ollama_host}/v1",
             )
 
         try:
@@ -59,7 +59,7 @@ class ConversationAgent(BaseAgent):
     def _sync_chat(self, messages: list[dict[str, str]]) -> Any:
         assert self.client is not None
         return self.client.chat.completions.create(
-            model=settings.groq_model,
+            model=settings.ollama_model,
             messages=messages,
             max_tokens=settings.max_tokens,
             temperature=settings.temperature,

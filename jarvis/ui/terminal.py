@@ -57,10 +57,15 @@ class TerminalUI:
 
             self.renderer.display_success("JARVIS initialized successfully")
 
-            if settings.groq_api_key:
-                self.renderer.display_info(f"Groq AI ({settings.groq_model}): Connected")
-            else:
-                self.renderer.display_warning("Set GROQ_API_KEY in .env for AI capabilities")
+            try:
+                import httpx
+                r = httpx.get(f"{settings.ollama_host}/api/tags", timeout=3)
+                if r.status_code == 200:
+                    self.renderer.display_info(f"Ollama ({settings.ollama_model}): Connected")
+                else:
+                    self.renderer.display_warning("Ollama: Not responding")
+            except Exception:
+                self.renderer.display_warning("Ollama: Not running (start with 'ollama serve')")
 
             self._init_voice_if_needed()
 
@@ -208,11 +213,11 @@ class TerminalUI:
             model = cmd[6:].strip()
             if model:
                 import os
-                os.environ["GROQ_MODEL"] = model
-                settings.groq_model = model
+                os.environ["OLLAMA_MODEL"] = model
+                settings.ollama_model = model
                 self.renderer.display_success(f"Model set to: {model}")
             else:
-                self.renderer.display_info(f"Current model: {settings.groq_model}")
+                self.renderer.display_info(f"Current model: {settings.ollama_model}")
         elif cmd.startswith("mode "):
             mode = cmd[5:].strip()
             if mode in ("text", "voice", "wake"):

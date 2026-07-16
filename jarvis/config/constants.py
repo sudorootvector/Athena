@@ -17,7 +17,8 @@ DOCS_DIR = PROJECT_ROOT / "docs"
 DEFAULT_DATABASE_PATH = PROJECT_ROOT / "data" / "jarvis.db"
 DEFAULT_LOG_PATH = LOGS_DIR / "jarvis.log"
 
-DEFAULT_GROQ_MODEL = "llama-3.1-8b-instant"
+DEFAULT_OLLAMA_HOST = "http://localhost:11434"
+DEFAULT_OLLAMA_MODEL = "llama3.1"
 
 APP_NAME = "JARVIS"
 APP_VERSION = "1.0.0"
