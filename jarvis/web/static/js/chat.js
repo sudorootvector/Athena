@@ -12,6 +12,8 @@ class ChatEngine {
   }
 
   init() {
+    if (!this.inputField || !this.sendBtn) return;
+
     this.inputField.addEventListener('input', () => this.onInput());
     this.inputField.addEventListener('keydown', (e) => this.onKeydown(e));
     this.sendBtn.addEventListener('click', () => this.send());
@@ -21,10 +23,6 @@ class ChatEngine {
         this.inputField.value = chip.dataset.prompt;
         this.send();
       });
-    });
-
-    document.getElementById('btnClear').addEventListener('click', () => {
-      this.clearMessages();
     });
 
     this.updateSendButton();
